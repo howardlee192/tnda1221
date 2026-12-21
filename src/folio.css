@@ -1,0 +1,191 @@
+/* The window and its live canvas share the same outline. */
+.stage-assembly {
+  --window: polygon(15% 0,85% 0,100% 14%,100% 86%,85% 100%,15% 100%,0 86%,0 14%);
+  --panel: max(100px,14%) 29% 7%;
+  --stock:#fffcf2;
+}
+[data-scene="choose"] {
+  --window:polygon(22% 0,78% 0,78% 4%,91% 4%,91% 10%,100% 10%,100% 90%,91% 90%,91% 96%,78% 96%,78% 100%,22% 100%,22% 96%,9% 96%,9% 90%,0 90%,0 10%,9% 10%,9% 4%,22% 4%);
+}
+[data-scene="result"] {--window:inset(0 round 50% / 34%);--panel:max(100px,14%) 31% 7%}
+.print-frame,.window-paper,.window-paper::after,.sun,.side-title,.knot {position:absolute;pointer-events:none}
+.print-frame {inset:var(--panel);color:var(--red)}
+.stage-assembly:is([data-scene="top"],[data-scene="culture"]) .print-frame {display:none}
+.stage-assembly:not([data-scene="top"],[data-scene="culture"]) .viewer {inset:var(--panel)}
+.stage-assembly:not([data-scene="top"],[data-scene="culture"]) .model-input {
+  inset:2px;clip-path:var(--window)
+}
+.window-paper {inset:0;clip-path:var(--window);background:currentColor}
+.window-paper::after {content:"";inset:1.5px;background:var(--stock);clip-path:var(--window)}
+.sun {width:min(28%,20svh);aspect-ratio:1;border-radius:50%;background:#ffce35;border:1.4px solid;right:-5%;top:-4%}
+.knot {bottom:3%;left:-7%;width:32%;z-index:2}
+.side-title {
+  background:var(--stock,#fffcf2);border:1.5px solid;color:var(--red);
+  font:clamp(23px,2.2vw,38px)/1.2 var(--editorial);
+  padding:.36em .13em .23em;letter-spacing:.13em;writing-mode:vertical-rl;
+  left:0;top:20%;transform:translateX(-50%);z-index:2
+}
+[data-scene="flags"] .side-title {left:100%;top:auto;bottom:20%}
+[data-scene="flags"] .sun {right:auto;left:-4%}
+[data-scene="flags"] .knot {left:auto;right:4%;bottom:-4%}
+[data-scene="wheels"] .window-paper::after {background:#fffbed}
+[data-scene="result"] .side-title {top:30%}
+[data-scene="result"] .sun {right:1%}
+.chapter:not(.hero,.archive)::before {display:none}
+.eyebrow {font-size:clamp(18px,1.35vw,24px);gap:.72em;letter-spacing:.12em}
+.eyebrow b {display:grid;place-items:center;width:1.66em;aspect-ratio:1;border:1.4px solid;font:1.24em/1 var(--display);letter-spacing:0}
+.copy p:not(.eyebrow) {font-size:clamp(20px,1.48vw,28px);line-height:1.85;text-wrap:balance;line-break:strict}
+.years button,.switches button,.primary,.text-link,legend {font-size:clamp(19px,1.35vw,25px)}
+.designs button {font-size:clamp(16px,1.19vw,23px)}
+.switches:not(.wind-switch) {gap:.8em}
+.switches:not(.wind-switch) button {border:1px solid;padding:.25em .75em}
+.switches:not(.wind-switch) button[aria-pressed=true] {background:var(--red);color:var(--paper);border-color:var(--red)}
+.wind-switch {gap:clamp(12px,1.6vw,32px);margin-top:1.4em}
+.wind-switch button {display:grid;justify-items:center;gap:.3em;line-height:1.5;letter-spacing:.1em;padding:0 0 4px}
+.wind-switch svg {width:clamp(76px,6.8vw,130px)}
+.wind-switch .fan-paper {fill:#fffcf2}
+.wind-switch button:hover .fan-paper {fill:#ffe7a9}
+.wind-switch button[aria-pressed=true] .fan-paper {fill:#ffcf38}
+.wind-switch button[aria-pressed=true] {border-color:transparent}
+.wheel-detail h2 {font-size:min(8.4vw,15svh);margin:.12em 0 .2em;letter-spacing:.04em}
+.wheel-detail h2 span {color:var(--red);font-size:1.23em}
+.wheel-detail .text-link {margin-top:1.2em}
+.flag-detail h2 {display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:.13em;color:var(--red);font-size:min(5.3vw,8.1svh);margin:.32em 0}
+.flag-detail h2 span {writing-mode:vertical-rl;line-height:1.15}
+.flag-detail h2 span:first-child {color:var(--ink)}
+.archive-copy h2 {font-size:min(7vw,12svh);line-height:1.08}
+.result-copy[data-ready=true] h2 {width:2.32em;line-height:1.04;border:2px solid;padding:.12em;color:var(--red);font-size:min(9vw,16svh);word-break:break-all}
+@media(min-width:821px) {
+  .masthead {font-size:clamp(22px,1.7vw,32px)}
+  nav {font-size:clamp(17px,1.25vw,23px)}
+  .hero-intro {font-size:clamp(18px,1.44vw,26px);top:calc(26% + min(12.4vw,19svh) + 1em)}
+  .hero .scroll-link {font-size:clamp(17px,1.25vw,22px);top:calc(26% + min(12.4vw,19svh) + 5.8em)}
+  .flag-detail .chapter-inner,.wheel-detail .chapter-inner,.choose .chapter-inner,.result .chapter-inner {padding-block:96px 48px}
+  .flag-detail .culture-copy {display:grid;grid-template-columns:1fr auto;align-items:center;gap:1.6em 1.5vw}
+  .flag-detail h2 {grid-area:1 / 2 / 3 / 3;align-self:start;margin:0;border:1.5px solid var(--red);padding:.13em}
+  .flag-detail .eyebrow {align-self:end}
+  .flag-detail .copy p:not(.eyebrow) {align-self:start}
+  .flag-detail .switches {grid-column:1/-1;margin:0}
+  .choose h2 {font-size:min(6.6vw,10svh)}
+  .choose .copy {width:46%}
+  .designs {margin-block:.85em 1em}
+  .archive-photos figcaption {font-size:14px}
+  .archive-photos strong {font-size:18px}
+  .view-reset {top:auto;bottom:8%;left:50%}
+}
+@media(max-width:820px) {
+  .stage-assembly {--panel:5% 9% 4%}
+  .side-title {font-size:21px}
+  .knot {width:27%;left:-6%}
+  .site-header {padding-inline:3%}
+  .masthead {font-size:clamp(13px,4vw,20px)}
+  nav {font-size:clamp(13px,3.55vw,17px);gap:2.4vw}
+  .hero-intro {font-size:clamp(13px,3.6vw,18px);left:9%;top:max(184px,25svh)}
+  .hero h1 .wheel {right:7%}
+  .copy p:not(.eyebrow) {font-size:18px;line-height:1.7}
+  .eyebrow {font-size:15px}
+  .archive-copy h2,.choose h2 {font-size:clamp(40px,12vw,67px)}
+  .flag-detail .culture-copy {display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start}
+  .flag-detail .eyebrow,.flag-detail .switches {grid-column:1/-1}
+  .flag-detail h2 {grid-area:2/2;margin:0;font-size:min(9.5vw,52px);border:1px solid var(--red);padding:.12em}
+  .flag-detail .eyebrow {margin-bottom:12px}
+  .flag-detail .switches {clear:both;padding-top:8px}
+  .wheel-detail h2 {font-size:min(14vw,68px)}
+  .wind-switch {margin-top:14px}
+  .wind-switch svg {width:clamp(66px,19vw,94px)}
+  .switches button,.years button,.text-link,.primary,legend {font-size:17px}
+  .years {gap:1em}
+  .wind-switch {gap:6vw}
+  .wheel-detail .text-link {margin-top:10px}
+  .designs button {font-size:clamp(12px,3.55vw,17px)}
+  .result-copy[data-ready=true] h2 {font-size:min(18vw,9svh)}
+  .choose .chapter-inner {padding-top:74px}
+  .blessing-copy strong {font-size:21px}
+}
+@media(min-width:821px) and (max-aspect-ratio: 3/2) {
+  .hero h1 {font-size:10.7vw}
+  .hero .fair {left:9vw}
+  .hero .wheel {right:8vw}
+  .hero-intro,.hero .scroll-link {left:9.4vw}
+}
+@media(min-width:821px) and (max-width:960px) {
+  .designs button {font-size:14px}
+  .flag-detail .switches {gap:.5em}
+  .flag-detail .switches button {padding-inline:.52em}
+  .flag-detail .copy p:not(.eyebrow) {font-size:18px}
+  .choose .copy {width:47%}
+}
+@media(max-width:820px) {
+  .choose,.wheel-detail,.result,.stage-assembly:is([data-scene="choose"],[data-scene="wheels"],[data-scene="result"]) {
+    --viewer-height:min(38svh,98vw);
+  }
+  .choose .chapter-inner {padding-bottom:calc(var(--viewer-height) + 22px)}
+  .choose h2 {margin:.12em 0}
+  .choose .designs {margin-block:4px 8px}
+  .wheel-detail .chapter-inner {padding-bottom:calc(var(--viewer-height) + 22px)}
+  .wind-switch button {gap:0}
+  .result-copy h2 {font-size:min(13vw,60px)}
+}
+
+/* Shared grid cell keeps the year controls still between photo formats. */
+.archive-photos {display:grid;grid-template-columns:minmax(0,1fr);gap:1.7em;align-items:start}
+.archive-photos figure {grid-area:2 / 1;min-width:0}
+.archive-photos figure[aria-hidden=true] {visibility:hidden;pointer-events:none;animation:none}
+.archive-photos .years {gap:1.1em;justify-self:stretch}
+.archive-photos .years::before,.archive-photos .years::after {
+  content:"";height:4px;flex:1;border-block:1px solid currentColor
+}
+.archive-photos .years button {
+  padding:.32em .85em;border:1px solid var(--red);line-height:1.55;white-space:nowrap;
+}
+.archive-photos .years button[aria-pressed=true] {
+  color:var(--paper);background:var(--red);outline:1px solid var(--red);outline-offset:3px
+}
+.archive-photos .years button:focus-visible,.photo-frame:focus-visible {outline:2px solid var(--ink);outline-offset:6px}
+.photo-frame {
+  --mat:clamp(12px,1.2vw,24px);
+  display:block;width:100%;aspect-ratio:3 / 2;position:relative;padding:var(--mat);
+  border:1.5px solid var(--red);background:#fffcf2;color:var(--red)
+}
+.photo-frame::before {
+  content:"";position:absolute;inset:5px;border:1px solid;pointer-events:none;
+  background:linear-gradient(currentColor,currentColor) left top/11px 3px,
+    linear-gradient(currentColor,currentColor) right top/11px 3px,
+    linear-gradient(currentColor,currentColor) left bottom/11px 3px,
+    linear-gradient(currentColor,currentColor) right bottom/11px 3px;
+  background-repeat:no-repeat
+}
+.archive-photos .photo-frame img {
+  position:absolute;inset:var(--mat);
+  width:calc(100% - 2 * var(--mat));height:calc(100% - 2 * var(--mat));
+  object-fit:cover;object-position:center;
+  filter:grayscale(1) sepia(.26) contrast(1.08);transition:filter .55s ease}
+.archive-photos .photo-frame[data-color=true] img {filter:none}
+.photo-label,.photo-action {position:absolute;line-height:1.3;border:1px solid;background:var(--paper)}
+.photo-label {left:0;top:15%;transform:translateX(-50%);writing-mode:vertical-rl;
+  font:clamp(26px,2.65vw,48px)/1.28 var(--display);padding:.46em .12em .32em;letter-spacing:.14em}
+.photo-action {left:50%;bottom:0;transform:translate(-50%,50%);white-space:nowrap;
+  font-size:clamp(15px,1.1vw,19px);font-weight:600;letter-spacing:.1em;padding:.32em 1em}
+.archive-photos figcaption {margin-top:1.9rem;text-align:center}
+@media(max-width:820px){
+  .photo-label {font-size:clamp(24px,7vw,34px)}
+  .archive-photos .years {gap:.8em}
+  .archive-photos .years button {padding:.3em .6em}
+  .archive-photos {gap:1.3em;margin-top:1.45em}
+  .archive-photos figcaption {margin-top:1.55rem}
+  .archive-photos strong {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){.archive-photos .photo-frame img {transition:none}}
+
+.wish-seal {display:flex;align-items:center;gap:1.6em}
+.wish-mark {width:clamp(58px,7.5vw,140px);color:var(--red);--cut:var(--paper)}
+.wish-actions {display:flex;flex-wrap:wrap;gap:0 2em}
+.wish-actions button+button {color:var(--red)}
+@media(max-width:820px) {
+  .wish-actions {gap:0 1.4em}
+  .wish-actions .primary {gap:.5em}
+}
+
+.prose > span {display:inline-block;white-space:nowrap}
+.archive-photos figcaption {text-wrap:balance;line-break:strict}
+.archive-photos figcaption a {display:inline-block}
