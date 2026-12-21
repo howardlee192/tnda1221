@@ -181,8 +181,8 @@ function App() {
 
         <section id="top" className="chapter hero">
           <div className="market-print" aria-hidden="true">
-            <img src="/market.svg" width="1536" height="466" alt="" />
-            <img src="/market.svg" width="1536" height="466" alt="" />
+            <img src={import.meta.env.BASE_URL + 'market.svg'} width="1536" height="466" alt="" />
+            <img src={import.meta.env.BASE_URL + 'market.svg'} width="1536" height="466" alt="" />
           </div>
           <Fair design={design} onPick={setDesign} />
           <div className="hero-copy">

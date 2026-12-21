@@ -20,7 +20,7 @@ export function ArchivePhoto({ year }: { year: keyof typeof photos }) {
         setPinned(value => !value)
         setPreview(false)
       }}>
-      <img src={`/archive/victoria-park-${year}.jpg`} width={photo.width} height={photo.height}
+      <img src={`${import.meta.env.BASE_URL}archive/victoria-park-${year}.jpg`} width={photo.width} height={photo.height}
         alt={photo.alt} loading="lazy" decoding="async" />
       <span className="photo-label" aria-hidden="true">{photo.label}</span>
       <span className="photo-action" aria-hidden="true">

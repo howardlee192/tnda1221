@@ -11,7 +11,7 @@ export type Wish = typeof blessings[number]
 
 export function WishMark({wish}: {wish:Wish}) {
   return <svg className="wish-mark" aria-label={wish.symbol} role="img" viewBox="0 0 80 80">
-    <use href={`/wishes.svg#${wish.icon}`} />
+    <use href={`${import.meta.env.BASE_URL}wishes.svg#${wish.icon}`} />
   </svg>
 }
 
@@ -36,7 +36,7 @@ export function dressOpening(entrance:HTMLElement, wish:Wish) {
     const distance = [34,42,31,40,45,32,19,46,29,40,26,36][n]
     const particle = document.createElementNS('http://www.w3.org/2000/svg','svg')
     const mark = document.createElementNS(particle.namespaceURI,'use')
-    mark.setAttribute('href','/wishes.svg#'+wish.icon)
+    mark.setAttribute('href',import.meta.env.BASE_URL + 'wishes.svg#' + wish.icon)
     particle.append(mark)
     particle.setAttribute('viewBox','0 0 80 80')
     particle.classList.add('wind-gift')
